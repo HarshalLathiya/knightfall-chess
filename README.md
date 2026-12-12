@@ -4,10 +4,6 @@
 
 A clean, modular, and feature-rich chess application built with **HTML5, CSS3, and Vanilla JavaScript (ES6+)**. Experience complete FIDE chess rules, intelligent AI opponents, interactive game analysis, and a polished chess interface — all running directly in your browser.
 
-<p align="center">
-  **Zero Backend · Zero Frameworks · Zero External Runtime Dependencies**
-</p>
-
 ---
 
 ## 📸 Screenshots
