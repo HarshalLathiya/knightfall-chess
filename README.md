@@ -1,78 +1,333 @@
-# Knightfall Chess
+# ♟️ Knightfall Chess
 
-A clean, modular, static browser-based chess application built with **HTML5, CSS3, and vanilla ES6+ JavaScript** — zero backend, zero frameworks, zero external runtime dependencies. Open `index.html` directly in any modern browser or host free on GitHub Pages.
+### A Modern Browser-Based Chess Experience
 
-## Screenshots
+A clean, modular, and feature-rich chess application built with **HTML5, CSS3, and Vanilla JavaScript (ES6+)**. Experience complete FIDE chess rules, intelligent AI opponents, interactive game analysis, and a polished chess interface — all running directly in your browser.
 
-> _Replace these placeholders with screenshots from your local deployment:_
->
-> - **Desktop Dark Theme:** `![Knightfall Desktop Dark](docs/screenshot-dark.png)`
-> - **Desktop Light Theme:** `![Knightfall Desktop Light](docs/screenshot-light.png)`
-> - **Mobile Touch View:** `![Knightfall Mobile](docs/screenshot-mobile.png)`
+<p align="center">
+  **Zero Backend · Zero Frameworks · Zero External Runtime Dependencies**
+</p>
 
-## Features
+---
 
-- **Complete FIDE Chess Rules**
-  - All legal piece movements, captures, kingside & queenside castling, en passant (including horizontal-pin edge cases), and pawn promotion with piece-selection modal.
-  - Automatic detection of **Check**, **Checkmate**, **Stalemate**, **Threefold Repetition**, **Fifty-Move Rule**, and **Insufficient Material**.
-  - Strict turn enforcement with instant visual highlighting for selected piece, legal moves/captures, last move played, and checked king.
-- **Game Modes**
-  - **Pass & Play** (local two-player on one device).
-  - **Built-in Client-Side AI** with three selectable strengths (*Casual*, *Club*, *Master*) powered by Negamax, Alpha-Beta pruning, Quiescence Search, MVV-LVA move ordering, and tapered Piece-Square Tables.
-- **Match & Analysis Tools**
-  - Live **Standard Algebraic Notation (SAN)** move list with full disambiguation and interactive time-travel review (`|<`, `<`, `>`, `>|`, or click any move).
-  - Captured piece trays with net material advantage badges (`+3`).
-  - Optional Fischer chess clocks (*Untimed*, *3+2*, *5+0*, *10+0*, *15+10*).
-  - **Undo**, **Redo**, **Restart**, **Flip Board**, and **Resign** controls.
-  - Automatic match and preference persistence via `localStorage`.
-- **Polished UX & Accessibility**
-  - Smooth 60 FPS Pointer Events drag-and-drop, click-to-move with FLIP slide animations, and full touch support.
-  - Procedural **Web Audio API** sound effects with mute toggle (no audio asset files needed).
-  - Dark & Light theme switcher (`T`).
-  - Roving-tabindex keyboard navigation (`Arrow` keys + `Enter`/`Space` + `Esc`) and descriptive ARIA labels on every square.
+## 📸 Screenshots
 
-## Architecture
+> Replace these placeholders with screenshots from your application.
 
-Knightfall separates game rules, match state, search AI, audio synthesis, and DOM presentation into focused modules:
+| Desktop – Dark Theme | Desktop – Light Theme |
+|:---:|:---:|
+| ![Dark Theme](docs/screenshot-dark.png) | ![Light Theme](docs/screenshot-light.png) |
 
-- `src/core/constants.js` — Board coordinate utilities, piece definitions, castling bitmasks, and move flags.
-- `src/core/rules.js` — Pure FEN parser/serializer, pseudo-legal & legal move generation, `makeMove`/`unmakeMove`, SAN formatting, and terminal state evaluation.
-- `src/core/game.js` — `ChessGame` state machine managing move history, undo/redo stacks, threefold repetition counts, clocks, and serialization.
-- `src/ai/engine.js` — Alpha-Beta + Quiescence search engine.
-- `src/audio/sound.js` — Zero-asset Web Audio API board sound synthesizer.
-- `src/ui/pieces.js` — Inline Staunton SVG piece library.
-- `src/ui/boardView.js` — Board DOM renderer, drag-and-drop, slide animations, and keyboard accessibility.
-- `src/ui/appView.js` & `src/main.js` — Modals, notation list, player bars, clock ticker, and application wiring.
+| Mobile – Touch Interface |
+|:---:|
+| ![Mobile View](docs/screenshot-mobile.png) |
 
-## Getting Started
+---
 
-### Run Directly (Zero Setup)
+## ✨ Features
 
-1. Clone or download this repository.
-2. Double-click `index.html` to open it in Chrome, Firefox, Edge, or Safari.
+### ♟️ Complete Chess Rules
 
-> Classic `<script defer>` loading is used deliberately so the app runs cleanly both over `file://` (double-clicking `index.html`) and over `https://` without CORS module errors or a build step.
+- Full legal piece movement and capture validation.
+- Kingside and Queenside castling.
+- En passant, including horizontal-pin edge cases.
+- Pawn promotion with an interactive piece-selection modal.
+- Automatic detection of:
+  - Check and Checkmate
+  - Stalemate
+  - Threefold Repetition
+  - Fifty-Move Rule
+  - Insufficient Material
+- Legal move highlighting and checked-king indication.
+- Last-move visualization and strict turn enforcement.
 
-### Run With a Local Static Server (Optional)
+### 🤖 Intelligent AI Opponents
+
+Play against a built-in JavaScript chess engine with three difficulty levels:
+
+| Difficulty | Description |
+|---|---|
+| Casual | Beginner-friendly opponent |
+| Club | Intermediate challenge |
+| Master | Advanced strategic challenge |
+
+**AI Engine Techniques:**
+- Negamax Search
+- Alpha-Beta Pruning
+- Quiescence Search
+- MVV-LVA Move Ordering
+- Tapered Piece-Square Tables
+
+### 🎮 Game Modes
+
+- **Pass & Play:** Two players can play locally on the same device.
+- **Play Against AI:** Challenge the built-in chess engine.
+
+### 📊 Match & Analysis Tools
+
+- Live Standard Algebraic Notation (SAN) move history.
+- Interactive move-by-move game review.
+- Navigate through previous and subsequent positions.
+- Captured-piece trays with material advantage indicators.
+- Optional Fischer chess clocks.
+
+**Available Time Controls:**
+
+| Mode | Time Control |
+|---|---|
+| Untimed | No clock |
+| Bullet | 3 + 2 |
+| Blitz | 5 + 0 |
+| Rapid | 10 + 0 |
+| Rapid | 15 + 10 |
+
+- Undo and Redo.
+- Restart Game.
+- Flip Board.
+- Resign.
+- Automatic match and preference persistence using `localStorage`.
+
+### 🎨 User Experience & Accessibility
+
+- Modern Dark and Light themes.
+- Smooth drag-and-drop interactions.
+- Click-to-move functionality.
+- FLIP-based board slide animations.
+- Full touch-device support.
+- Procedural sound effects using Web Audio API.
+- Sound mute/unmute controls.
+- Keyboard navigation using arrow keys, Enter, Space, and Escape.
+- Descriptive ARIA labels for chessboard squares.
+- Responsive interface for desktop and mobile devices.
+
+---
+
+## 🛠️ Technology Stack
+
+<p align="left">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5"/>
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3"/>
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript"/>
+</p>
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling, responsive layout and animations |
+| Vanilla JavaScript (ES6+) | Chess logic, AI engine and application functionality |
+| Web Audio API | Procedural sound effects |
+| localStorage | Match and preference persistence |
+| SVG | Chess piece graphics |
+| Node.js | Automated test execution |
+
+**Architecture Principles:**
+- Modular code organization.
+- Separation of concerns.
+- Reusable game logic.
+- No frontend frameworks.
+- No backend infrastructure.
+- No external runtime dependencies.
+
+---
+
+## 🏗️ Project Architecture
+
+Knightfall Chess follows a modular architecture that separates chess rules, game state, AI decision-making, audio processing, and user interface rendering.
+
+```text
+Knightfall-Chess/
+│
+├── index.html
+│
+├── src/
+│   ├── core/
+│   │   ├── constants.js
+│   │   ├── rules.js
+│   │   └── game.js
+│   │
+│   ├── ai/
+│   │   └── engine.js
+│   │
+│   ├── audio/
+│   │   └── sound.js
+│   │
+│   ├── ui/
+│   │   ├── pieces.js
+│   │   ├── boardView.js
+│   │   └── appView.js
+│   │
+│   └── main.js
+│
+├── tests/
+│   └── chess.test.js
+│
+├── docs/
+│   ├── screenshot-dark.png
+│   ├── screenshot-light.png
+│   └── screenshot-mobile.png
+│
+├── LICENSE
+└── README.md
+```
+
+### Core Modules
+
+| Module | Responsibility |
+|---|---|
+| `constants.js` | Board coordinates, piece definitions and move flags |
+| `rules.js` | FEN parsing, move generation, validation, SAN and game-ending conditions |
+| `game.js` | Game state, history, undo/redo, clocks and persistence |
+| `engine.js` | AI search algorithms and move evaluation |
+| `sound.js` | Procedural chess sound generation |
+| `pieces.js` | Inline Staunton SVG chess pieces |
+| `boardView.js` | Board rendering, interactions and accessibility |
+| `appView.js` | Modals, move list, player bars and clocks |
+| `main.js` | Application initialization and module integration |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- A modern web browser (Chrome, Firefox, Edge or Safari).
+- Git (optional).
+- Node.js v18+ (only required for automated testing).
+
+### 1. Clone the Repository
 
 ```bash
-# Using Python 3
-python -m http.server 8080
+git clone https://github.com/YOUR_USERNAME/knightfall-chess.git
+```
 
-# Or using Node.js
+### 2. Navigate to the Project
+
+```bash
+cd knightfall-chess
+```
+
+### 3. Launch the Application
+
+Simply open:
+
+```text
+index.html
+```
+
+You can double-click the file to launch Knightfall Chess directly in your browser.
+
+**No installation, build process, package manager, or backend server required.**
+
+### Alternative: Run Using a Local Server
+
+Using Python:
+
+```bash
+python -m http.server 8080
+```
+
+Or using Node.js:
+
+```bash
 npx serve .
 ```
 
-Then visit `http://localhost:8080`.
+Open your browser and visit:
 
-### Run Automated Rules & Perft Tests
+```text
+http://localhost:8080
+```
 
-Requires Node.js (v18+):
+---
+
+## 🧪 Testing
+
+Knightfall Chess includes automated chess rules and performance testing.
+
+### Run Tests
+
+Make sure Node.js v18 or later is installed.
 
 ```bash
 node tests/chess.test.js
 ```
 
-## License
+The test suite validates chess rules and move-generation behavior, including edge cases.
 
-Licensed under the [MIT License](LICENSE).# knightfall-chess
+---
+
+## 🌐 Deployment
+
+Knightfall Chess can be hosted for free using **GitHub Pages**.
+
+1. Push your project to a public GitHub repository.
+2. Open the repository's **Settings**.
+3. Navigate to **Pages**.
+4. Select the deployment branch (usually `main`).
+5. Select the root folder (`/`).
+6. Save the configuration.
+
+Your application will be available through your GitHub Pages URL.
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| Arrow Keys | Navigate chessboard |
+| Enter / Space | Select or interact |
+| Escape | Cancel current selection |
+| T | Switch Dark / Light Theme |
+
+---
+
+## 🎯 Project Goals
+
+Knightfall Chess was developed with the following objectives:
+
+- Implement complete chess rules without relying on external chess libraries.
+- Develop an intelligent chess engine using search algorithms.
+- Apply modular JavaScript architecture and clean coding principles.
+- Build an accessible and responsive browser-based application.
+- Deliver a complete chess experience without backend infrastructure.
+
+---
+
+## 🔮 Future Enhancements
+
+Potential improvements for future versions:
+
+- Online multiplayer chess.
+- PGN import and export.
+- Opening book integration.
+- Advanced position evaluation.
+- Chess puzzles and training mode.
+- Game statistics and player profiles.
+- AI-powered game analysis.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+
+---
+
+## 👨‍💻 Author
+
+**Harshal Lathiya**
+
+Computer Applications Student | Full Stack Developer | Software Engineering Enthusiast
+
+- GitHub: [@HarshalLathiya](https://github.com/HarshalLathiya)
+
+---
+
+<p align="center">
+  <strong>♟️ Knightfall Chess</strong>
+  <br/>
+  Think Strategically. Play Intelligently. Master the Game.
+  <br/><br/>
+  ⭐ If you like this project, consider giving it a star!
+</p>
