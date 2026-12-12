@@ -12,11 +12,7 @@ A clean, modular, and feature-rich chess application built with **HTML5, CSS3, a
 
 | Desktop – Dark Theme | Desktop – Light Theme |
 |:---:|:---:|
-| ![Dark Theme](docs/screenshot-dark.png) | ![Light Theme](docs/screenshot-light.png) |
-
-| Mobile – Touch Interface |
-|:---:|
-| ![Mobile View](docs/screenshot-mobile.png) |
+| ![Dark Theme](dark.png) | ![Light Theme](light.png) |
 
 ---
 
@@ -263,7 +259,7 @@ Knightfall Chess can be hosted for free using **GitHub Pages**.
 5. Select the root folder (`/`).
 6. Save the configuration.
 
-Your application will be available through your GitHub Pages URL.
+[Your application will be available through your GitHub Pages URL.](https://harshallathiya.github.io/knightfall-chess/)
 
 ---
 
