@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knightfall Chess — Pure Browser Chess</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="src/core/constants.js"></script>
+  <script defer src="src/core/rules.js"></script>
+  <script defer src="src/core/game.js"></script>
+  <script defer src="src/ai/engine.js"></script>
+  <script defer src="src/audio/sound.js"></script>
+  <script defer src="src/ui/pieces.js"></script>
+  <script defer src="src/ui/boardView.js"></script>
+  <script defer src="src/ui/appView.js"></script>
+  <script defer src="src/main.js"></script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">♞</span>
+        <div>
+          <h1 class="brand__title">Knightfall</h1>
+          <p id="mode-summary" class="brand__subtitle">Pass &amp; Play · Untimed</p>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <button type="button" id="btn-theme" class="pill-btn" aria-pressed="false" title="Toggle Dark/Light Theme (T)">
+          <span class="btn-icon" aria-hidden="true">◐</span>
+          <span class="btn-label">Dark</span>
+        </button>
+        <button type="button" id="btn-mute" class="pill-btn" aria-pressed="false" title="Toggle Sound (M)">
+          <span class="btn-icon" aria-hidden="true">♪</span>
+          <span class="btn-label">Sound On</span>
+        </button>
+        <button type="button" id="btn-new-game" class="primary-btn">New Game</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="board-stage" aria-label="Chessboard Stage">
+        <div id="player-top" class="player-bar"></div>
+
+        <div class="board-frame">
+          <div id="chessboard" class="chessboard"></div>
+        </div>
+
+        <div id="player-bottom" class="player-bar"></div>
+      </section>
+
+      <aside class="side-panel" aria-label="Match Controls and Notation">
+        <div class="status-card">
+          <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+            White to move
+          </div>
+          <div id="review-badge" class="review-badge" hidden></div>
+        </div>
+
+        <div class="controls-card">
+          <div class="action-grid">
+            <button type="button" id="btn-undo" class="ctrl-btn" title="Undo Move (Z)">
+              <span aria-hidden="true">↶</span> Undo
+            </button>
+            <button type="button" id="btn-redo" class="ctrl-btn" title="Redo Move (Y)">
+              <span aria-hidden="true">↷</span> Redo
+            </button>
+            <button type="button" id="btn-flip" class="ctrl-btn" title="Flip Board (F)">
+              <span aria-hidden="true">⇅</span> Flip
+            </button>
+            <button type="button" id="btn-restart" class="ctrl-btn" title="Restart Match">
+              <span aria-hidden="true">⟳</span> Restart
+            </button>
+          </div>
+          <button type="button" id="btn-resign" class="danger-outline-btn">
+            Resign Match
+          </button>
+        </div>
+
+        <div class="history-card">
+          <div class="history-header">
+            <h2 class="panel-heading">Move History</h2>
+            <div class="history-nav" aria-label="History Navigation">
+              <button type="button" id="nav-start" class="icon-btn" title="Start of game" aria-label="Jump to start">|&lt;</button>
+              <button type="button" id="nav-prev" class="icon-btn" title="Previous move" aria-label="Previous move">&lt;</button>
+              <button type="button" id="nav-next" class="icon-btn" title="Next move" aria-label="Next move">&gt;</button>
+              <button type="button" id="nav-live" class="icon-btn" title="Latest position" aria-label="Jump to live position">&gt;|</button>
+            </div>
+          </div>
+          <div id="move-list" class="move-list" tabindex="0" aria-label="Standard Algebraic Notation Move List"></div>
+        </div>
+
+        <div class="shortcuts-note">
+          <span><kbd>Arrows</kbd> Move cursor</span>
+          <span><kbd>Enter</kbd> Select/Place</span>
+          <span><kbd>F</kbd> Flip</span>
+          <span><kbd>Z</kbd>/<kbd>Y</kbd> Undo/Redo</span>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Pawn Promotion Modal -->
+  <div id="promotion-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="promo-title">
+    <div class="modal-card modal-card--compact">
+      <h2 id="promo-title" class="modal-title">Promote Pawn</h2>
+      <p class="modal-subtitle">Choose a piece to promote to</p>
+      <div id="promotion-choices" class="promo-grid"></div>
+      <button type="button" id="promotion-cancel" class="ghost-btn">Cancel Move (Esc)</button>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="gameover-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+    <div class="modal-card modal-card--compact text-center">
+      <div id="gameover-icon" class="gameover-icon" aria-hidden="true">♔</div>
+      <h2 id="gameover-title" class="modal-title">White Wins</h2>
+      <p id="gameover-reason" class="modal-subtitle">by Checkmate</p>
+      <div id="gameover-score" class="score-pill">1-0</div>
+      <div class="modal-actions">
+        <button type="button" id="gameover-play-again" class="primary-btn">Play Again</button>
+        <button type="button" id="gameover-review" class="ctrl-btn">Review Board</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Game Setup Modal -->
+  <div id="newgame-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="newgame-title">
+    <div class="modal-card">
+      <h2 id="newgame-title" class="modal-title">New Match Setup</h2>
+      <p class="modal-subtitle">Configure mode, opponent, and clock settings</p>
+
+      <form id="newgame-form" class="setup-form">
+        <label class="field">
+          <span class="field__label">Game Mode</span>
+          <select name="mode" class="field__control">
+            <option value="local">Pass &amp; Play (Local 2-Player)</option>
+            <option value="ai">vs Built-in AI</option>
+          </select>
+        </label>
+
+        <div id="ai-options-group" class="setup-subgroup" hidden>
+          <label class="field">
+            <span class="field__label">Play As</span>
+            <select name="playerSide" class="field__control">
+              <option value="w">White (Move First)</option>
+              <option value="b">Black (AI Moves First)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field__label">AI Strength</span>
+            <select name="difficulty" class="field__control">
+              <option value="casual">Casual (Depth 1)</option>
+              <option value="club" selected>Club (Depth 2 + Quiescence)</option>
+              <option value="master">Master (Depth 3 + Quiescence)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Time Control</span>
+          <select name="timeControl" class="field__control">
+            <option value="untimed">Untimed</option>
+            <option value="blitz3_2">3 + 2 Blitz</option>
+            <option value="blitz5_0">5 + 0 Blitz</option>
+            <option value="rapid10_0">10 + 0 Rapid</option>
+            <option value="rapid15_10">15 + 10 Rapid</option>
+          </select>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" id="newgame-cancel" class="ctrl-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Start Match</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
