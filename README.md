@@ -8,7 +8,6 @@ A clean, modular, and feature-rich chess application built with **HTML5, CSS3, a
 
 ## 📸 Screenshots
 
-> Replace these placeholders with screenshots from your application.
 
 | Desktop – Dark Theme | Desktop – Light Theme |
 |:---:|:---:|
