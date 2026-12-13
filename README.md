@@ -258,7 +258,7 @@ Knightfall Chess can be hosted for free using **GitHub Pages**.
 5. Select the root folder (`/`).
 6. Save the configuration.
 
-[Your application will be available through your GitHub Pages URL.](https://harshallathiya.github.io/knightfall-chess/)
+[Click Me ,For Live game ](https://harshallathiya.github.io/knightfall-chess/)
 
 ---
 
